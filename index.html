@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asela Madhushanka · Edge AI and computer vision engineer</title>
+<meta name="claude:search" content="Portfolio website for an edge AI and computer vision engineer, with detailed pages for camera, GPU and detection projects, services and a contact form. Near-black pages with a magenta accent, detection frames, pipeline diagrams, spec sheets and benchmark bars. Also known as an engineering portfolio, project showcase or freelancer landing page.">
+<meta name="description" content="Real-time computer vision that runs on the edge: cameras, Jetson deployment, CUDA optimisation, model training and datasets. Based in Dubai.">
+<meta property="og:title" content="Asela Madhushanka · Edge AI and computer vision engineer">
+<meta property="og:description" content="Real-time computer vision that runs on the edge: cameras, Jetson deployment, CUDA optimisation, model training and datasets. Based in Dubai.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aselamviraj.github.io/">
+<meta property="og:image" content="https://aselamviraj.github.io/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='%23e0115f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="index.html"><i></i>Asela Madhushanka</a>
+  <nav aria-label="Main"><a href="index.html#work">Work</a><a href="index.html#services">Services</a><a href="index.html#about">About</a><a href="index.html#faq">FAQ</a></nav>
+  <a class="btn hot" href="index.html#contact">Start a project</a>
+</div></header>
+
+<style>
+.hero{padding:clamp(28px,5vw,64px) 0 clamp(56px,8vw,104px);background:radial-gradient(1200px 500px at 80% 0%,#1a1440 0%,transparent 60%),var(--bg)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,4vw,56px);align-items:center}
+.me{display:flex;align-items:center;gap:14px;margin-bottom:24px}
+.me img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid var(--hot)}
+.me b{display:block}.me span{color:var(--soft);font-size:15px}
+.hero .lead{font-size:clamp(17px,1.6vw,20px);color:var(--soft);max-width:34em;margin:22px 0 30px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.wall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:8px;background:#000;border-radius:16px;border:1px solid var(--line);box-shadow:0 40px 80px -40px rgba(224,17,95,.45)}
+.wall figure{margin:0;position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:8px;background:#0b1226}
+.wall img{width:100%;height:100%;object-fit:cover}
+.wall figcaption{position:absolute;left:6px;bottom:6px;background:rgba(0,0,0,.78);color:#fff;font-size:13px;padding:3px 8px;border-radius:4px}
+.wall figure:first-child::after{content:"";position:absolute;top:8px;right:8px;width:9px;height:9px;border-radius:50%;background:var(--hot);animation:rec 1.6s steps(2) infinite}
+@keyframes rec{50%{opacity:0}}
+.steps-strip{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px;padding:0;list-style:none}
+.steps-strip li{font-size:14px;color:var(--soft);padding:6px 12px;border:1px solid var(--line);border-radius:999px}
+.steps-strip li b{color:#fff}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.wall{grid-template-columns:repeat(2,minmax(0,1fr))}.wall figure:nth-child(n+5){display:none}}
+.caps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.cap{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:clamp(22px,3vw,32px)}
+.cap h3{margin-bottom:10px}.cap p{color:var(--soft)}.cap ul{margin:0;padding-left:18px;color:#d3daea}.cap li{margin-bottom:6px}
+@media(max-width:900px){.caps{grid-template-columns:minmax(0,1fr)}}
+.cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.cs{display:flex;flex-direction:column;text-decoration:none;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:border-color .2s,transform .2s}
+.cs:hover{border-color:var(--hot);transform:translateY(-3px)}
+.cs img{width:100%;aspect-ratio:16/10;object-fit:cover;background:#000;border-bottom:1px solid var(--line)}
+.cs>div{padding:22px 24px 26px;display:flex;flex-direction:column;gap:10px;flex:1}
+.cs p{color:var(--soft);margin:0}.cs .go{color:var(--hot2);font-weight:600;margin-top:auto}
+@media(max-width:820px){.cases{grid-template-columns:minmax(0,1fr)}}
+.svcs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.svc{background:var(--panel);border-radius:16px;padding:clamp(22px,3vw,32px);display:flex;flex-direction:column;border:1px solid var(--line)}
+.svc.main{background:linear-gradient(160deg,#3a0b25,#150a26);border-color:#5a2140}
+.svc .who{font-size:15px;font-weight:600;color:var(--hot2);margin-bottom:8px}.svc h3{margin-bottom:12px}
+.svc p{color:var(--soft)}.svc ul{margin:0 0 22px;padding-left:20px;color:#d3daea}.svc li{margin-bottom:6px}
+.svc .btn{margin-top:auto;align-self:flex-start}
+@media(max-width:900px){.svcs{grid-template-columns:minmax(0,1fr)}}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);list-style:none;padding:0;margin:0;counter-reset:s}
+.steps li{counter-increment:s;border-top:4px solid var(--hot);padding-top:18px}
+.steps li::before{content:"Step " counter(s);display:block;color:var(--hot2);font-weight:600;font-size:15px;margin-bottom:6px}
+.steps h3{margin-bottom:8px}.steps p{color:var(--soft);margin:0}
+.ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:clamp(40px,6vw,64px)}
+.ways div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}.ways h3{font-size:20px;margin-bottom:8px}.ways p{color:var(--soft);margin:0}
+@media(max-width:820px){.steps,.ways{grid-template-columns:minmax(0,1fr)}}
+.about .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,72px)}
+.about p{color:var(--soft)}
+.pic{display:flex;align-items:center;gap:22px;margin-bottom:22px}
+.pic img{width:clamp(104px,13vw,144px);aspect-ratio:1;border-radius:50%;object-fit:cover;border:4px solid var(--hot);flex:none}
+.pic small{display:block;color:var(--soft);font-size:15px;margin-top:6px}
+.cv{list-style:none;padding:0;margin:0}
+.cv li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.cv b{font-weight:600}.cv span{color:var(--soft);font-size:15px}.cv small{grid-column:1/-1;color:var(--soft);font-size:15px}
+.about .chips{margin-top:26px}
+@media(max-width:820px){.about .wrap{grid-template-columns:minmax(0,1fr)}}
+.faq{max-width:860px}
+.faq details{border-bottom:1px solid var(--line);padding:6px 0}
+.faq summary{cursor:pointer;font:700 clamp(18px,1.8vw,21px) "Red Hat Display",sans-serif;padding:14px 0;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::after{content:"+";color:var(--hot2);font-size:26px;line-height:1}.faq details[open] summary::after{content:"–"}
+.faq summary::-webkit-details-marker{display:none}
+.faq p{color:var(--soft);margin:0 0 16px}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,72px)}
+.contact .intro p{color:var(--soft)}
+.direct{list-style:none;padding:0;margin:24px 0 0}
+.direct li{padding:12px 0;border-bottom:1px solid var(--line)}
+.direct span{display:block;font-size:14px;color:var(--soft)}
+.direct a{font-weight:600;text-decoration:none}.direct a:hover{color:var(--hot2)}
+form{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:clamp(20px,3vw,32px);display:grid;gap:16px}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+input,textarea,select{font:16px "Red Hat Text",sans-serif;padding:12px 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+textarea{min-height:140px;resize:vertical}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+#formnote{margin:0;font-size:15px;color:var(--soft)}
+@media(max-width:820px){.contact .wrap,.row2{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main>
+<section class="hero" id="top"><div class="wrap">
+  <div>
+    <div class="me"><img src="img/asela.jpg" alt="Asela Madhushanka" width="64" height="64"><div><b>Asela Madhushanka</b><span>Edge AI and computer vision engineer · Dubai</span></div></div>
+    <h1>Real-time computer vision that runs on the edge.</h1>
+    <p class="lead">I build vision systems end to end: choosing the cameras and compute, collecting and labelling the data, training the models, and writing the GPU code that makes them fast enough on NVIDIA Jetson and other edge hardware.</p>
+    <div class="ctas"><a class="btn hot book" href="#contact">Book a consultation</a><a class="btn ghost" href="#work">See my work</a></div>
+    <ol class="steps-strip" aria-label="How a project runs"><li><b>Consult</b></li><li><b>Prototype</b> on real hardware</li><li><b>Deploy</b> on your device</li></ol>
+  </div>
+  <div class="wall" aria-label="Frames from my projects"><figure><img src="img/stitch-live.jpg" alt="Live stitch detection overlay counting stitches per region"><figcaption>Seam inspection, live</figcaption></figure><figure><img src="img/fall-pose.jpg" alt="Pose skeleton on a person with fall status"><figcaption>Fall and pose detection</figcaption></figure><figure><img src="img/tshirt.jpg" alt="Neck of a crumpled T-shirt detected"><figcaption>Garment part detection</figcaption></figure><figure><img src="img/stitch-fail.jpg" alt="Stitch-to-edge distance flagged red"><figcaption>Out of tolerance: 7.37 mm</figcaption></figure><figure><img src="img/dental.jpg" alt="Dental scan segmented into teeth, gum and regions"><figcaption>3D dental segmentation</figcaption></figure><figure><img src="media/lane/lane-1.jpg" alt="Lane markings highlighted in green"><figcaption>Lane detection, classic CV</figcaption></figure></div>
+</div></section>
+
+<section class="sec alt"><div class="wrap">
+  <div class="head"><h2>What I do</h2><p>Three skills that usually sit in three different teams. Having them in one engineer is what gets a vision system from demo to deployment.</p></div>
+  <div class="caps"><div class="cap"><h3>Computer vision and ML</h3><p>Detection, segmentation, pose and tracking models trained on your data and measured honestly.</p><ul><li>Dataset design and labelling</li><li>YOLO detection and segmentation</li><li>Pose, tracking and 3D vision</li><li>Measurement in real units</li></ul></div><div class="cap"><h3>GPU and edge performance</h3><p>Making models fast enough for real time on the hardware you can actually deploy.</p><ul><li>Custom CUDA kernels</li><li>TensorRT and FP16 deployment</li><li>Jetson Orin optimisation</li><li>Profiling and benchmarks</li></ul></div><div class="cap"><h3>Cameras and embedded hardware</h3><p>The part most AI teams avoid: sensors, links, drivers and synchronized capture.</p><ul><li>Camera, lens and sensor selection</li><li>GMSL and MIPI bring-up</li><li>Multi-camera hardware sync</li><li>Electronics and PCB design</li></ul></div></div>
+</div></section>
+
+<section class="sec" id="work"><div class="wrap">
+  <div class="head"><h2>Selected work</h2><p>Each one shows the hardware, the pipeline, the numbers, and where it fails, not just a screenshot with boxes on it.</p></div>
+  <div class="cases"><a class="cs" href="work/multi-camera-orin.html">
+  <img src="img/cover-orin.svg" alt="Diagram: six IMX900 cameras connected over GMSL3 to a Jetson AGX Orin" loading="lazy">
+  <div><div class="tags"><span>Embedded vision</span><span>Edge AI</span><span>Hardware bring-up</span></div>
+  <h3>Six synchronized high-speed cameras on one Jetson AGX Orin</h3><p>Bring-up of a 6-camera global-shutter GMSL3 rig at up to 125 fps per camera, with hardware sync and a GPU cascade so detection keeps up.</p><span class="go">View project →</span></div>
+</a><a class="cs" href="work/cuda-yolo-preprocess.html">
+  <img src="img/cover-cuda.svg" alt="Bar chart of kernel time per 1080p frame for four kernel versions" loading="lazy">
+  <div><div class="tags"><span>GPU programming</span><span>Open source</span></div>
+  <h3>Fused CUDA kernels for YOLO preprocessing</h3><p>Frame to YOLO tensor in one GPU pass: 0.049 ms per 1080p frame on Jetson AGX Orin, 3× faster than a naive GPU port. Open source.</p><span class="go">View project →</span></div>
+</a><a class="cs" href="work/cuda-cascade-detector.html">
+  <img src="img/cover-cascade.svg" alt="Motion heat map with a few candidate regions cut out as crops for the detector" loading="lazy">
+  <div><div class="tags"><span>GPU programming</span><span>Small-object detection</span><span>Open source</span></div>
+  <h3>Two-stage CUDA cascade for small, fast objects</h3><p>GPU kernels find where something moved, and the detector only looks at full-resolution crops of those places. Bit-exact against a CPU reference.</p><span class="go">View project →</span></div>
+</a><a class="cs" href="work/stitch-inspection.html">
+  <img src="img/stitch-fail.jpg" alt="Seam flagged red: stitch-to-edge distance 7.37 mm, outside the 5.0 to 7.0 mm tolerance" loading="lazy">
+  <div><div class="tags"><span>Manufacturing QC</span><span>Computer vision</span></div>
+  <h3>Real-time stitch and seam defect inspection</h3><p>Live inspection of stitched seams: every stitch found, its distance to the fabric edge measured in millimetres, and out-of-tolerance regions flagged.</p><span class="go">View project →</span></div>
+</a><a class="cs" href="work/fall-detection.html">
+  <img src="img/fall-pose.jpg" alt="Pose skeleton on a person with fall status and pose label" loading="lazy">
+  <div><div class="tags"><span>Safety and monitoring</span><span>Computer vision</span></div>
+  <h3>Real-time fall detection, pose and distance estimation</h3><p>Detects falls and posture in real time, recognises objects, and estimates how far people are from them with a single camera.</p><span class="go">View project →</span></div>
+</a><a class="cs" href="work/tshirt-unfolding.html">
+  <img src="img/tshirt.jpg" alt="Crumpled navy T-shirt with the neck detected at 0.86 confidence" loading="lazy">
+  <div><div class="tags"><span>Robotics</span><span>Computer vision</span></div>
+  <h3>Vision for robotic T-shirt unfolding</h3><p>Finds the neck and sleeves of a crumpled T-shirt, turns them into 3D grasp points with stereo depth, and checks the result after each move.</p><span class="go">View project →</span></div>
+</a><a class="cs" href="work/dental-3d.html">
+  <img src="img/dental.jpg" alt="3D dental scan: original model, teeth and gum segmentation, and marked tooth surfaces" loading="lazy">
+  <div><div class="tags"><span>3D vision</span><span>Research prototype</span></div>
+  <h3>3D dental surface segmentation and tartar analysis</h3><p>A research tool that separates teeth from gums in 3D scans, splits tooth surfaces, and compares scans over time.</p><span class="go">View project →</span></div>
+</a><a class="cs" href="work/lane-tracking.html">
+  <img src="media/lane/lane-1.jpg" alt="Lane markings highlighted in green inside the region of interest" loading="lazy">
+  <div><div class="tags"><span>Classic computer vision</span></div>
+  <h3>Lane detection and object tracking with classic OpenCV</h3><p>Two fast, model-free pipelines, shown with their failure cases: lane lines from edges and Hough transforms, and single-object tracking with KCF.</p><span class="go">View project →</span></div>
+</a></div>
+</div></section>
+
+<section class="sec alt" id="services"><div class="wrap">
+  <div class="head"><h2>How I can help</h2><p>Start with a short call, or bring me the whole project. Either way you work directly with the engineer doing the work.</p></div>
+  <div class="svcs"><div class="svc main"><div class="who">For quick answers</div><h3>Consultation</h3><p>30 or 60 minute calls to get unstuck or choose the right path before you spend money on hardware.</p><ul><li>Camera, lens and sensor selection</li><li>Jetson vs PC vs cloud for your model</li><li>Slow YOLO or OpenCV pipelines</li><li>Camera driver and integration issues</li><li>Written summary and next steps</li></ul><a class="btn hot book" href="#contact">Book a call</a></div><div class="svc"><div class="who">For complete systems</div><h3>End-to-end builds</h3><p>From idea to a working system on your hardware, documented so your team can run it.</p><ul><li>Camera and compute selection</li><li>Multi-camera capture and sync</li><li>Model training and optimisation</li><li>TensorRT deployment on Jetson</li><li>Integration and testing</li></ul><a class="btn ghost " href="#contact">Request a quote</a></div><div class="svc"><div class="who">For training data</div><h3>Dataset creation</h3><p>Training-ready datasets for detection and segmentation, built by someone who trains the models.</p><ul><li>Image and video capture plans</li><li>Boxes, polygons and keypoints</li><li>Quality checks on every batch</li><li>YOLO, COCO or your format</li></ul><a class="btn ghost " href="#contact">Request a quote</a></div></div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="head"><h2>From first call to deployed system</h2><p>Most projects grow in three steps, and you can stop after any of them.</p></div>
+  <ol class="steps"><li><h3>Consult</h3><p>We go through your goal, constraints and budget. You get a written recommendation and an estimate.</p></li><li><h3>Prototype</h3><p>A working proof on real hardware and real data, so you see the accuracy and speed to expect.</p></li><li><h3>Deploy</h3><p>Optimised, tested and documented on your target device, ready for your team to run.</p></li></ol>
+  <div class="ways"><div><h3>You own what I build</h3><p>Code, models and documentation are yours at handover.</p></div><div><h3>Tested on real hardware</h3><p>Every result is measured on the target device, with the numbers written down.</p></div><div><h3>Confidential by default</h3><p>Happy to sign an NDA before you share data. Nothing from your project goes in my portfolio without permission.</p></div></div>
+</div></section>
+
+<section class="sec alt about" id="about"><div class="wrap">
+  <div>
+    <div class="pic"><img src="img/asela.jpg" alt="Asela Madhushanka" width="144" height="144"><div><h2>About me</h2><small>Edge AI and computer vision engineer, Dubai</small></div></div>
+    <p>I'm Asela, an electronics and computer vision engineer based in Dubai. I like the part of AI that touches the real world: picking the sensor, wiring the cameras, writing the GPU code and making the model fast enough to be useful.</p>
+    <p>I've led engineering teams, designed electronics, and built vision systems for manufacturing, robotics, safety monitoring and high-speed multi-camera capture.</p>
+    <ul class="chips"><li>Python</li><li>C++</li><li>CUDA</li><li>PyTorch</li><li>TensorRT</li><li>OpenCV</li><li>YOLO</li><li>NVIDIA Jetson</li><li>GMSL / MIPI cameras</li><li>Embedded Linux</li><li>PCB design</li><li>MQTT and AWS IoT</li><li>PLC and SCADA</li></ul>
+  </div>
+  <ul class="cv"><li><b>Multi-camera edge AI systems</b><span>2026</span><small>Jetson AGX Orin, GMSL3 cameras, real-time detection, Dubai</small></li><li><b>Electronics Design Lead</b><span>2025–2026</span><small>EIX Consulting, Abu Dhabi</small></li><li><b>Engineering Manager, then Computer Vision Engineer</b><span>2023–2025</span><small>Idea8, Sri Lanka</small></li><li><b>BSc (Hons) Electrical and Electronic Engineering</b><span>2023</span><small>University of Jaffna</small></li></ul>
+</div></section>
+
+<section class="sec" id="faq"><div class="wrap">
+  <div class="head"><h2>Questions</h2><p>If yours isn't here, ask it in the form below.</p></div>
+  <div class="faq"><details><summary>Do you work with clients outside the UAE?</summary><p>Yes. I&#x27;m based in Dubai (GMT+4) and work remotely with clients anywhere, with calls at times that suit both sides.</p></details><details><summary>Do I need to buy hardware first?</summary><p>No. It&#x27;s usually better to talk first: picking the wrong camera or compute is the most expensive mistake in a vision project.</p></details><details><summary>Can you sign an NDA?</summary><p>Yes, before you share any data or details.</p></details><details><summary>What do you need for an estimate?</summary><p>Your goal, a few sample images or a short video, the hardware you have or are considering, and your timeline.</p></details></div>
+</div></section>
+
+<section class="sec alt contact" id="contact"><div class="wrap">
+  <div class="intro">
+    <h2>Tell me what you're building</h2>
+    <p style="margin-top:20px">Share your goal, your hardware and your timeline. I reply within one working day with questions or a first estimate.</p>
+    <ul class="direct">
+      <li><span>WhatsApp</span><a href="https://wa.me/971541620095">+971 54 162 0095</a></li>
+      <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/asela-madusanka">linkedin.com/in/asela-madusanka</a></li>
+      <li><span>GitHub</span><a href="https://github.com/AselaMViraj">github.com/AselaMViraj</a></li>
+      <li><span>Prefer Upwork?</span><a href="https://www.upwork.com/freelancers/~01abd0fc079d50eeee">I'm on Upwork too</a></li>
+    </ul>
+  </div>
+  <form id="enquiry">
+    <div class="row2">
+      <label for="f-name">Name<input id="f-name" name="name" required autocomplete="name"></label>
+      <label for="f-email">Email<input id="f-email" name="email" type="email" required autocomplete="email"></label>
+    </div>
+    <label for="f-service">What do you need?
+      <select id="f-service" name="service"><option>Consultation</option><option>End-to-end build</option><option>Dataset creation</option><option>Something else</option></select>
+    </label>
+    <label for="f-msg">About your project<textarea id="f-msg" name="message" required placeholder="What you're building, the hardware you have or are considering, and your timeline"></textarea></label>
+    <button class="btn hot" type="submit">Send enquiry</button>
+    <p id="formnote" role="status"></p>
+  </form>
+</div></section>
+</main>
+<footer><div class="wrap">
+  <span>© 2026 Asela Madhushanka · Edge AI and computer vision engineering · Dubai, UAE</span>
+  <nav><a href="https://www.linkedin.com/in/asela-madusanka">LinkedIn</a><a href="https://github.com/AselaMViraj">GitHub</a><a href="https://wa.me/971541620095">WhatsApp</a><a href="index.html#contact">Contact</a></nav>
+</div></footer>
+<script src="js/site.js"></script>
+</body>
+</html>
