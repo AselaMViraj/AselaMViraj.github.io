@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Six synchronized high-speed cameras on one Jetson AGX Orin · Asela Madhushanka</title>
+<meta name="claude:search" content="Portfolio website for an edge AI and computer vision engineer, with detailed pages for camera, GPU and detection projects, services and a contact form. Near-black pages with a magenta accent, detection frames, pipeline diagrams, spec sheets and benchmark bars. Also known as an engineering portfolio, project showcase or freelancer landing page.">
+<meta name="description" content="Bring-up of a 6-camera global-shutter GMSL3 rig at up to 125 fps per camera, with hardware sync and a GPU cascade so detection keeps up.">
+<meta property="og:title" content="Six synchronized high-speed cameras on one Jetson AGX Orin · Asela Madhushanka">
+<meta property="og:description" content="Bring-up of a 6-camera global-shutter GMSL3 rig at up to 125 fps per camera, with hardware sync and a GPU cascade so detection keeps up.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aselamviraj.github.io/work/multi-camera-orin.html">
+<meta property="og:image" content="https://aselamviraj.github.io/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='%23e0115f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="../index.html"><i></i>Asela Madhushanka</a>
+  <nav aria-label="Main"><a href="../index.html#work">Work</a><a href="../index.html#services">Services</a><a href="../index.html#about">About</a><a href="../index.html#faq">FAQ</a></nav>
+  <a class="btn hot" href="../index.html#contact">Start a project</a>
+</div></header>
+<style>
+.case-top{padding:clamp(36px,6vw,72px) 0 clamp(28px,4vw,48px);background:var(--band);border-bottom:1px solid var(--line)}
+.back{display:inline-block;color:var(--soft);text-decoration:none;margin-bottom:22px}.back:hover{color:#fff}
+.case-top h1{font-size:clamp(34px,4.6vw,56px);max-width:18em;margin:14px 0 18px}
+.case-top .lead{color:var(--soft);font-size:clamp(17px,1.6vw,20px);max-width:40em;margin-bottom:30px}
+.hero-media{margin-top:clamp(28px,4vw,44px)}
+.hero-media .slide{aspect-ratio:16/9}
+.hero-media img.cover{width:100%;border-radius:14px;border:1px solid var(--line);aspect-ratio:16/9;object-fit:cover;background:#000}
+.grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(28px,5vw,72px);align-items:start}
+.body h2{font-size:clamp(24px,2.6vw,32px);margin:clamp(36px,5vw,56px) 0 16px}.body h2:first-child{margin-top:0}
+.body p{color:#d3daea;max-width:42em}.body p b{color:#fff}.body a{color:var(--hot2)}
+.body code{background:var(--panel);padding:1px 6px;border-radius:5px;font-size:.92em}
+.side{position:sticky;top:96px;display:grid;gap:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
+.card h3{font-size:18px;margin-bottom:12px}
+.spec{margin:0;display:grid;gap:12px}.spec div{display:grid;gap:2px}.spec dt{font-size:13px;color:var(--soft)}.spec dd{margin:0;font-weight:600;font-size:15px}
+.role{margin:0;padding-left:18px;color:#d3daea;font-size:15px}.role li{margin-bottom:6px}
+.flow{list-style:none;padding:0;margin:8px 0 8px;display:flex;flex-wrap:wrap;gap:10px 0;align-items:stretch}
+.flow li{display:flex;align-items:center}
+.flow li:not(:last-child)::after{content:"→";color:var(--hot2);font-weight:800;padding:0 8px}
+.flow div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:14px;color:var(--soft);max-width:12em}
+.flow div b{display:block;color:#fff;font-size:15px}
+.flow li:nth-child(3) div,.flow li:last-child div{border-color:#5a2140}
+.bars{margin:18px 0 8px;display:grid;gap:10px}
+.bars figcaption{font-size:14px;color:var(--soft);margin-bottom:4px}
+.bar{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 6.5em;align-items:center;gap:12px;font-size:14px;color:var(--soft)}
+.bar i{display:block;height:14px;border-radius:7px;background:#121d3a}.bar em{display:block;height:100%;border-radius:7px;background:#4a5d94}
+.bar.hot em{background:var(--hot)}.bar.line em{background:#7a86a8}.bar b{color:#fff;text-align:right}
+@media(max-width:560px){.bar{grid-template-columns:minmax(0,1fr) 6em}.bar i{grid-column:1/-1;grid-row:2}}
+.compare{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:14px 0}
+.compare figure{margin:0}.compare img{width:100%;border-radius:10px;border:1px solid var(--line);aspect-ratio:4/3;object-fit:cover;background:#000}
+.compare figcaption{font-size:14px;color:var(--soft);margin-top:8px}
+@media(max-width:560px){.compare{grid-template-columns:minmax(0,1fr)}}
+.note{border-left:4px solid var(--hot);background:var(--panel);padding:14px 18px;border-radius:0 10px 10px 0;color:#d3daea;font-size:15px;margin:24px 0}
+.note b{color:#fff}
+.links{display:flex;flex-wrap:wrap;gap:10px}
+.next{border-top:1px solid var(--line);margin-top:clamp(48px,7vw,88px);padding-top:32px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px}
+.next a.nx{text-decoration:none}.next small{display:block;color:var(--soft)}.next strong{font:700 clamp(19px,2vw,24px) "Red Hat Display",sans-serif}
+.next a.nx:hover strong{color:var(--hot2)}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.side{position:static}}
+</style>
+<main>
+<section class="case-top"><div class="wrap">
+  <a class="back" href="../index.html#work">← All projects</a>
+  <div class="tags"><span>Embedded vision</span><span>Edge AI</span><span>Hardware bring-up</span></div>
+  <h1>Six synchronized high-speed cameras on one Jetson AGX Orin</h1>
+  <p class="lead">Bring-up of a 6-camera global-shutter GMSL3 rig at up to 125 fps per camera, with hardware sync and a GPU cascade so detection keeps up.</p>
+  <div class="nums"><span><b>125 fps</b>per camera, 8-bit, full resolution</span><span><b>109 fps</b>per camera, 10-bit</span><span><b>6</b>hardware-synchronized streams</span><span><b>≈21 Gbps</b>raw pixel data into one module at 10-bit</span></div>
+  <div class="hero-media"><img class="cover" src="../img/cover-orin.svg" alt="Diagram: six IMX900 cameras connected over GMSL3 to a Jetson AGX Orin"></div>
+</div></section>
+<section class="sec"><div class="wrap">
+  <div class="grid">
+    <div class="body"><h2>The problem</h2><p>A product needed six cameras looking at the same scene, all captured on the same frame tick, at frame rates high enough to follow fast small objects, and processed on one edge computer with no cloud. Off-the-shelf drivers didn't get there: the links came up slower than the hardware supports, and running a detector on six full-resolution streams at 100+ fps is far beyond what one Orin can do.</p><h2>How it works</h2><ol class="flow"><li><div><b>6 × IMX900</b>global shutter, 3.2 MP</div></li><li><div><b>GMSL3 links</b>12 Gbps each</div></li><li><div><b>Deserializer</b>8-channel, hardware trigger</div></li><li><div><b>Capture + ISP</b>GPU-accelerated</div></li><li><div><b>Cascade</b>GPU candidates → crop inference</div></li><li><div><b>Results + recording</b>tiered storage</div></li></ol><p><b>Driver work.</b> The vendor driver as shipped could not run the links at 12 Gbps on this board. I traced it to the link-rate sequence and fixed it: links first lock at 6 Gbps and are then upgraded, stale rate bits are cleared on every speed change, and a 6 Gbps code path that could never be reached now works. That was the difference between the 10-bit 109 fps mode working or not.</p>
+<p><b>Sync and image processing.</b> All six cameras share one hardware trigger, so their frames line up in time, which multi-view geometry needs. Debayering and image tuning run on the GPU. I set up OpenCV 5 with CUDA, PyTorch and MC-Calib for multi-camera calibration on the device.</p>
+<p><b>Making inference fit.</b> Benchmarks with YOLO11 and TensorRT showed that full-resolution inference on six streams at 109 fps is not feasible on one Orin. Instead, a GPU kernel finds candidate regions on downscaled frames and the detector only runs on small full-resolution crops. I've published a clean-room version of this idea as <a href="cuda-cascade-detector.html">CUDA cascade detector</a>.</p>
+<p><b>Recording.</b> The Orin's hardware encoder can't compress six full-rate streams in H.265, so recording uses a tiered design: a local NVMe buffer, then site storage, then the cloud.</p><h2>Data, evaluation and numbers</h2><p>Raw data rates are what drive the hardware choices here. At about 3.2 MP per frame, one camera produces roughly 3.2 Gbps at 8-bit 125 fps and 3.5 Gbps at 10-bit 109 fps. That's more than half of a 6 Gbps GMSL2 link, which is why GMSL3 at 12 Gbps matters. Six cameras at 10-bit add up to about 21 Gbps of raw pixels into one module.</p><figure class="bars"><figcaption>Raw data per camera vs link capacity (Gbps, approximate)</figcaption><div class="bar "><span>8-bit, 125 fps</span><i><em style="width:27%"></em></i><b>3.2 Gbps</b></div><div class="bar "><span>10-bit, 109 fps</span><i><em style="width:29%"></em></i><b>3.5 Gbps</b></div><div class="bar "><span>12-bit, 72 fps</span><i><em style="width:23%"></em></i><b>2.8 Gbps</b></div><div class="bar line"><span>GMSL2 link</span><i><em style="width:50%"></em></i><b>6 Gbps</b></div><div class="bar hot"><span>GMSL3 link</span><i><em style="width:100%"></em></i><b>12 Gbps</b></div></figure><h2>Where it struggles</h2><p>Full-resolution detection on every frame of every camera doesn't fit on one Orin, which is why the cascade exists. Small, still objects don't produce candidates in a motion-based first stage, so the system needs a slower full-frame pass as a fallback.</p><p class="note"><b>Confidentiality.</b> This system was built for a commercial product. What&#x27;s shown here is the architecture, my engineering work and approximate hardware figures. No footage, client data, model weights or product details are included.</p></div>
+    <aside class="side"><div class="card"><h3>Hardware and runtime</h3><dl class="spec"><div><dt>Compute</dt><dd>NVIDIA Jetson AGX Orin, JetPack 6</dd></div><div><dt>Cameras</dt><dd>6 × Sony IMX900, 3.2 MP colour global shutter</dd></div><div><dt>Link</dt><dd>GMSL3 (12 Gbps) through an 8-channel deserializer board</dd></div><div><dt>Modes</dt><dd>8-bit 125 fps, 10-bit 109 fps, 12-bit 72 fps per camera</dd></div><div><dt>Sync</dt><dd>Hardware frame trigger shared by all cameras</dd></div><div><dt>Inference</dt><dd>YOLO11 with TensorRT, GPU cascade for small objects</dd></div></dl></div><div class="card"><h3>My role</h3><ul class="role"><li>Camera, link and sync architecture</li><li>Kernel driver debugging and fixes for 12 Gbps GMSL3</li><li>GPU image pipeline and calibration toolchain</li><li>Inference benchmarking and the cascade design</li><li>Setup guides and runbooks for the team</li></ul></div><div class="card"><h3>Stack</h3><ul class="chips"><li>Jetson AGX Orin</li><li>GMSL3</li><li>Linux kernel drivers</li><li>CUDA</li><li>TensorRT</li><li>YOLO11</li><li>OpenCV 5</li><li>MC-Calib</li></ul></div></aside>
+  </div>
+  <div class="next">
+    <a class="nx" href="cuda-yolo-preprocess.html"><small>Next project</small><strong>Fused CUDA kernels for YOLO preprocessing →</strong></a>
+    <a class="btn hot" href="../index.html#contact">Discuss a similar project</a>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap">
+  <span>© 2026 Asela Madhushanka · Edge AI and computer vision engineering · Dubai, UAE</span>
+  <nav><a href="https://www.linkedin.com/in/asela-madusanka">LinkedIn</a><a href="https://github.com/AselaMViraj">GitHub</a><a href="https://wa.me/971541620095">WhatsApp</a><a href="../index.html#contact">Contact</a></nav>
+</div></footer>
+<script src="../js/site.js"></script>
+</body>
+</html>

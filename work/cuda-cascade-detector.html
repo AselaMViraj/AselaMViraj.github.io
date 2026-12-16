@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two-stage CUDA cascade for small, fast objects · Asela Madhushanka</title>
+<meta name="claude:search" content="Portfolio website for an edge AI and computer vision engineer, with detailed pages for camera, GPU and detection projects, services and a contact form. Near-black pages with a magenta accent, detection frames, pipeline diagrams, spec sheets and benchmark bars. Also known as an engineering portfolio, project showcase or freelancer landing page.">
+<meta name="description" content="GPU kernels find where something moved, and the detector only looks at full-resolution crops of those places. Bit-exact against a CPU reference.">
+<meta property="og:title" content="Two-stage CUDA cascade for small, fast objects · Asela Madhushanka">
+<meta property="og:description" content="GPU kernels find where something moved, and the detector only looks at full-resolution crops of those places. Bit-exact against a CPU reference.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aselamviraj.github.io/work/cuda-cascade-detector.html">
+<meta property="og:image" content="https://aselamviraj.github.io/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='%23e0115f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="../index.html"><i></i>Asela Madhushanka</a>
+  <nav aria-label="Main"><a href="../index.html#work">Work</a><a href="../index.html#services">Services</a><a href="../index.html#about">About</a><a href="../index.html#faq">FAQ</a></nav>
+  <a class="btn hot" href="../index.html#contact">Start a project</a>
+</div></header>
+<style>
+.case-top{padding:clamp(36px,6vw,72px) 0 clamp(28px,4vw,48px);background:var(--band);border-bottom:1px solid var(--line)}
+.back{display:inline-block;color:var(--soft);text-decoration:none;margin-bottom:22px}.back:hover{color:#fff}
+.case-top h1{font-size:clamp(34px,4.6vw,56px);max-width:18em;margin:14px 0 18px}
+.case-top .lead{color:var(--soft);font-size:clamp(17px,1.6vw,20px);max-width:40em;margin-bottom:30px}
+.hero-media{margin-top:clamp(28px,4vw,44px)}
+.hero-media .slide{aspect-ratio:16/9}
+.hero-media img.cover{width:100%;border-radius:14px;border:1px solid var(--line);aspect-ratio:16/9;object-fit:cover;background:#000}
+.grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(28px,5vw,72px);align-items:start}
+.body h2{font-size:clamp(24px,2.6vw,32px);margin:clamp(36px,5vw,56px) 0 16px}.body h2:first-child{margin-top:0}
+.body p{color:#d3daea;max-width:42em}.body p b{color:#fff}.body a{color:var(--hot2)}
+.body code{background:var(--panel);padding:1px 6px;border-radius:5px;font-size:.92em}
+.side{position:sticky;top:96px;display:grid;gap:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
+.card h3{font-size:18px;margin-bottom:12px}
+.spec{margin:0;display:grid;gap:12px}.spec div{display:grid;gap:2px}.spec dt{font-size:13px;color:var(--soft)}.spec dd{margin:0;font-weight:600;font-size:15px}
+.role{margin:0;padding-left:18px;color:#d3daea;font-size:15px}.role li{margin-bottom:6px}
+.flow{list-style:none;padding:0;margin:8px 0 8px;display:flex;flex-wrap:wrap;gap:10px 0;align-items:stretch}
+.flow li{display:flex;align-items:center}
+.flow li:not(:last-child)::after{content:"→";color:var(--hot2);font-weight:800;padding:0 8px}
+.flow div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:14px;color:var(--soft);max-width:12em}
+.flow div b{display:block;color:#fff;font-size:15px}
+.flow li:nth-child(3) div,.flow li:last-child div{border-color:#5a2140}
+.bars{margin:18px 0 8px;display:grid;gap:10px}
+.bars figcaption{font-size:14px;color:var(--soft);margin-bottom:4px}
+.bar{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 6.5em;align-items:center;gap:12px;font-size:14px;color:var(--soft)}
+.bar i{display:block;height:14px;border-radius:7px;background:#121d3a}.bar em{display:block;height:100%;border-radius:7px;background:#4a5d94}
+.bar.hot em{background:var(--hot)}.bar.line em{background:#7a86a8}.bar b{color:#fff;text-align:right}
+@media(max-width:560px){.bar{grid-template-columns:minmax(0,1fr) 6em}.bar i{grid-column:1/-1;grid-row:2}}
+.compare{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:14px 0}
+.compare figure{margin:0}.compare img{width:100%;border-radius:10px;border:1px solid var(--line);aspect-ratio:4/3;object-fit:cover;background:#000}
+.compare figcaption{font-size:14px;color:var(--soft);margin-top:8px}
+@media(max-width:560px){.compare{grid-template-columns:minmax(0,1fr)}}
+.note{border-left:4px solid var(--hot);background:var(--panel);padding:14px 18px;border-radius:0 10px 10px 0;color:#d3daea;font-size:15px;margin:24px 0}
+.note b{color:#fff}
+.links{display:flex;flex-wrap:wrap;gap:10px}
+.next{border-top:1px solid var(--line);margin-top:clamp(48px,7vw,88px);padding-top:32px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px}
+.next a.nx{text-decoration:none}.next small{display:block;color:var(--soft)}.next strong{font:700 clamp(19px,2vw,24px) "Red Hat Display",sans-serif}
+.next a.nx:hover strong{color:var(--hot2)}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.side{position:static}}
+</style>
+<main>
+<section class="case-top"><div class="wrap">
+  <a class="back" href="../index.html#work">← All projects</a>
+  <div class="tags"><span>GPU programming</span><span>Small-object detection</span><span>Open source</span></div>
+  <h1>Two-stage CUDA cascade for small, fast objects</h1>
+  <p class="lead">GPU kernels find where something moved, and the detector only looks at full-resolution crops of those places. Bit-exact against a CPU reference.</p>
+  <div class="nums"><span><b>≤131 k</b>pixels per frame sent to the network, vs 1,638 k at 1280</span><span><b>12 px</b>ball size kept at native resolution</span><span><b>100%</b>of synthetic test frames: ball inside a crop</span><span><b>Bit-exact</b>GPU vs CPU reference</span></div>
+  <div class="hero-media"><img class="cover" src="../img/cover-cascade.svg" alt="Motion heat map with a few candidate regions cut out as crops for the detector"></div>
+</div></section>
+<section class="sec"><div class="wrap">
+  <div class="grid">
+    <div class="body"><h2>The problem</h2><p>A 12-pixel ball in a 1080p frame shrinks to about 4 pixels when the frame is letterboxed to a 640×640 detector input. That's too small to detect reliably. Running the detector at 1280 costs four times as much, and tiling costs even more. But in a static camera most of the frame doesn't change, so most of that compute is wasted.</p><h2>How it works</h2><ol class="flow"><li><div><b>Frame</b>full resolution</div></li><li><div><b>Luma + motion</b>s×s blocks, 3-frame difference</div></li><li><div><b>Local maxima</b>shared-memory tile, atomic append</div></li><li><div><b>Top-K crops</b>one batched launch</div></li><li><div><b>Detector</b>only on crops</div></li></ol><p>The first kernel reads each block of the frame once and writes only a small luma map and a motion score. Three-frame differencing keeps the object's current position and rejects the "ghost" at its old one. The second kernel loads a tile plus halo into shared memory, keeps cells that no neighbour beats, and appends them with a single <code>atomicAdd</code>. The host picks the top K, skipping overlapping ones, and the third kernel writes the normalised crops straight into the detector's input tensor.</p>
+<p>Stage 1 uses integer math only, so the GPU result equals the CPU reference bit for bit, and the tests check exactly that.</p><h2>Data, evaluation and numbers</h2><p>There's no public footage involved: a synthetic generator renders a textured background, sensor noise, light flicker, a large slow distractor and a fast 12 px ball with known ground truth. On that sequence the ball was inside one of the top-32 crops in every frame tested (38/38 at 720p and at 1080p), with about 6 and 13 raw candidates per frame.</p><figure class="bars"><figcaption>Pixels the detector processes per frame (thousands)</figcaption><div class="bar "><span>Full frame at 1280</span><i><em style="width:100%"></em></i><b>1638 k px</b></div><div class="bar "><span>Full frame at 640</span><i><em style="width:25%"></em></i><b>410 k px</b></div><div class="bar hot"><span>Cascade, 32 crops of 64×64</span><i><em style="width:8%"></em></i><b>131 k px</b></div></figure><h2>Where it struggles</h2><p>It only works for static cameras: camera motion makes the whole frame "move". Objects at rest produce no motion signal, so real systems add a slower full-frame pass or tracking. Stage 1 also fires on players, shadows and light changes, which is why the crops go to a detector instead of being trusted directly. Jetson timings will be added after the Orin benchmark run.</p><div class="links"><a class="btn hot" href="https://github.com/AselaMViraj/cuda-cascade-detector">View the code on GitHub</a></div></div>
+    <aside class="side"><div class="card"><h3>Hardware and runtime</h3><dl class="spec"><div><dt>Stage 1</dt><dd>Luma block sums + 3-frame difference, then local maxima</dd></div><div><dt>Stage 2</dt><dd>Top-K bilinear crops into a [K, 3, N, N] batch</dd></div><div><dt>Stage 3</dt><dd>Any detector; demo uses YOLO via PyTorch</dd></div><div><dt>Hand-off</dt><dd>Crops written straight into a torch.cuda tensor</dd></div><div><dt>Targets</dt><dd>sm_75 / 86 / 87 / 89</dd></div><div><dt>Tests</dt><dd>CPU properties + GPU vs CPU frame by frame</dd></div></dl></div><div class="card"><h3>My role</h3><ul class="role"><li>Algorithm and kernel design</li><li>CPU reference and synthetic test generator</li><li>C API and Python/YOLO demo</li></ul></div><div class="card"><h3>Stack</h3><ul class="chips"><li>CUDA</li><li>C++17</li><li>Python</li><li>PyTorch</li><li>YOLO</li><li>ctypes</li></ul></div></aside>
+  </div>
+  <div class="next">
+    <a class="nx" href="stitch-inspection.html"><small>Next project</small><strong>Real-time stitch and seam defect inspection →</strong></a>
+    <a class="btn hot" href="../index.html#contact">Discuss a similar project</a>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap">
+  <span>© 2026 Asela Madhushanka · Edge AI and computer vision engineering · Dubai, UAE</span>
+  <nav><a href="https://www.linkedin.com/in/asela-madusanka">LinkedIn</a><a href="https://github.com/AselaMViraj">GitHub</a><a href="https://wa.me/971541620095">WhatsApp</a><a href="../index.html#contact">Contact</a></nav>
+</div></footer>
+<script src="../js/site.js"></script>
+</body>
+</html>

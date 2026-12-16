@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lane detection and object tracking with classic OpenCV · Asela Madhushanka</title>
+<meta name="claude:search" content="Portfolio website for an edge AI and computer vision engineer, with detailed pages for camera, GPU and detection projects, services and a contact form. Near-black pages with a magenta accent, detection frames, pipeline diagrams, spec sheets and benchmark bars. Also known as an engineering portfolio, project showcase or freelancer landing page.">
+<meta name="description" content="Two fast, model-free pipelines, shown with their failure cases: lane lines from edges and Hough transforms, and single-object tracking with KCF.">
+<meta property="og:title" content="Lane detection and object tracking with classic OpenCV · Asela Madhushanka">
+<meta property="og:description" content="Two fast, model-free pipelines, shown with their failure cases: lane lines from edges and Hough transforms, and single-object tracking with KCF.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aselamviraj.github.io/work/lane-tracking.html">
+<meta property="og:image" content="https://aselamviraj.github.io/media/lane/lane-1.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='%23e0115f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="../index.html"><i></i>Asela Madhushanka</a>
+  <nav aria-label="Main"><a href="../index.html#work">Work</a><a href="../index.html#services">Services</a><a href="../index.html#about">About</a><a href="../index.html#faq">FAQ</a></nav>
+  <a class="btn hot" href="../index.html#contact">Start a project</a>
+</div></header>
+<style>
+.case-top{padding:clamp(36px,6vw,72px) 0 clamp(28px,4vw,48px);background:var(--band);border-bottom:1px solid var(--line)}
+.back{display:inline-block;color:var(--soft);text-decoration:none;margin-bottom:22px}.back:hover{color:#fff}
+.case-top h1{font-size:clamp(34px,4.6vw,56px);max-width:18em;margin:14px 0 18px}
+.case-top .lead{color:var(--soft);font-size:clamp(17px,1.6vw,20px);max-width:40em;margin-bottom:30px}
+.hero-media{margin-top:clamp(28px,4vw,44px)}
+.hero-media .slide{aspect-ratio:16/9}
+.hero-media img.cover{width:100%;border-radius:14px;border:1px solid var(--line);aspect-ratio:16/9;object-fit:cover;background:#000}
+.grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(28px,5vw,72px);align-items:start}
+.body h2{font-size:clamp(24px,2.6vw,32px);margin:clamp(36px,5vw,56px) 0 16px}.body h2:first-child{margin-top:0}
+.body p{color:#d3daea;max-width:42em}.body p b{color:#fff}.body a{color:var(--hot2)}
+.body code{background:var(--panel);padding:1px 6px;border-radius:5px;font-size:.92em}
+.side{position:sticky;top:96px;display:grid;gap:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
+.card h3{font-size:18px;margin-bottom:12px}
+.spec{margin:0;display:grid;gap:12px}.spec div{display:grid;gap:2px}.spec dt{font-size:13px;color:var(--soft)}.spec dd{margin:0;font-weight:600;font-size:15px}
+.role{margin:0;padding-left:18px;color:#d3daea;font-size:15px}.role li{margin-bottom:6px}
+.flow{list-style:none;padding:0;margin:8px 0 8px;display:flex;flex-wrap:wrap;gap:10px 0;align-items:stretch}
+.flow li{display:flex;align-items:center}
+.flow li:not(:last-child)::after{content:"→";color:var(--hot2);font-weight:800;padding:0 8px}
+.flow div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:14px;color:var(--soft);max-width:12em}
+.flow div b{display:block;color:#fff;font-size:15px}
+.flow li:nth-child(3) div,.flow li:last-child div{border-color:#5a2140}
+.bars{margin:18px 0 8px;display:grid;gap:10px}
+.bars figcaption{font-size:14px;color:var(--soft);margin-bottom:4px}
+.bar{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 6.5em;align-items:center;gap:12px;font-size:14px;color:var(--soft)}
+.bar i{display:block;height:14px;border-radius:7px;background:#121d3a}.bar em{display:block;height:100%;border-radius:7px;background:#4a5d94}
+.bar.hot em{background:var(--hot)}.bar.line em{background:#7a86a8}.bar b{color:#fff;text-align:right}
+@media(max-width:560px){.bar{grid-template-columns:minmax(0,1fr) 6em}.bar i{grid-column:1/-1;grid-row:2}}
+.compare{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:14px 0}
+.compare figure{margin:0}.compare img{width:100%;border-radius:10px;border:1px solid var(--line);aspect-ratio:4/3;object-fit:cover;background:#000}
+.compare figcaption{font-size:14px;color:var(--soft);margin-top:8px}
+@media(max-width:560px){.compare{grid-template-columns:minmax(0,1fr)}}
+.note{border-left:4px solid var(--hot);background:var(--panel);padding:14px 18px;border-radius:0 10px 10px 0;color:#d3daea;font-size:15px;margin:24px 0}
+.note b{color:#fff}
+.links{display:flex;flex-wrap:wrap;gap:10px}
+.next{border-top:1px solid var(--line);margin-top:clamp(48px,7vw,88px);padding-top:32px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px}
+.next a.nx{text-decoration:none}.next small{display:block;color:var(--soft)}.next strong{font:700 clamp(19px,2vw,24px) "Red Hat Display",sans-serif}
+.next a.nx:hover strong{color:var(--hot2)}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.side{position:static}}
+</style>
+<main>
+<section class="case-top"><div class="wrap">
+  <a class="back" href="../index.html#work">← All projects</a>
+  <div class="tags"><span>Classic computer vision</span></div>
+  <h1>Lane detection and object tracking with classic OpenCV</h1>
+  <p class="lead">Two fast, model-free pipelines, shown with their failure cases: lane lines from edges and Hough transforms, and single-object tracking with KCF.</p>
+  <div class="nums"><span><b>0</b>neural networks needed</span><span><b>Real time</b>on a CPU</span></div>
+  <div class="hero-media"><div class="media" aria-label="Lane detection and object tracking with classic OpenCV"><div class="track"><figure class="slide"><video src="../media/tracking/kcf.mp4" poster="../media/tracking/kcf.jpg" controls muted playsinline preload="metadata"></video><span class="kind">Video</span><figcaption>KCF tracker following a selected car</figcaption></figure></div></div></div>
+</div></section>
+<section class="sec"><div class="wrap">
+  <div class="grid">
+    <div class="body"><h2>The problem</h2><p>Not every problem needs a neural network. For lane markings on a clear highway and for following one selected vehicle, classic computer vision is fast, explainable and runs on a CPU.</p><h2>How it works</h2><ol class="flow"><li><div><b>Dashcam frame</b></div></li><li><div><b>Region of interest</b>road ahead</div></li><li><div><b>Edge detection</b></div></li><li><div><b>Hough lines</b>lane segments</div></li><li><div><b>Overlay</b></div></li></ol><p>Lane detection limits the search to the road in front of the car, finds edges, and fits line segments to the markings frame by frame. The tracker lets the user select a vehicle once and follows it with OpenCV's KCF tracker, showing progress and tracking status live.</p><h2>Media</h2><div class="media" aria-label="More images and videos"><div class="track"><figure class="slide fail"><img src="../media/lane/lane-2.jpg" alt="Failure case: one marking produces several duplicate segments" loading="lazy"><span class="kind">Failure case</span><figcaption>Failure case: one marking produces several duplicate segments</figcaption></figure><figure class="slide fail"><img src="../media/lane/lane-3.jpg" alt="Failure case: dashed centre lines are missed and the curve is only partly found" loading="lazy"><span class="kind">Failure case</span><figcaption>Failure case: dashed centre lines are missed and the curve is only partly found</figcaption></figure></div></div><h2>Where it struggles</h2><p>The failure cases shown above are the honest reason most production systems use learned models: worn or dashed markings and curves break straight-line fitting, and one marking can produce several duplicate segments.</p></div>
+    <aside class="side"><div class="card"><h3>Hardware and runtime</h3><dl class="spec"><div><dt>Lane pipeline</dt><dd>Region of interest → edges → Hough line segments</dd></div><div><dt>Tracker</dt><dd>OpenCV KCF, user picks the target once</dd></div><div><dt>Compute</dt><dd>CPU only</dd></div></dl></div><div class="card"><h3>My role</h3><ul class="role"><li>Both pipelines, end to end</li></ul></div><div class="card"><h3>Stack</h3><ul class="chips"><li>OpenCV</li><li>Canny edges</li><li>Hough transform</li><li>KCF tracking</li><li>Python</li></ul></div></aside>
+  </div>
+  <div class="next">
+    <a class="nx" href="multi-camera-orin.html"><small>Next project</small><strong>Six synchronized high-speed cameras on one Jetson AGX Orin →</strong></a>
+    <a class="btn hot" href="../index.html#contact">Discuss a similar project</a>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap">
+  <span>© 2026 Asela Madhushanka · Edge AI and computer vision engineering · Dubai, UAE</span>
+  <nav><a href="https://www.linkedin.com/in/asela-madusanka">LinkedIn</a><a href="https://github.com/AselaMViraj">GitHub</a><a href="https://wa.me/971541620095">WhatsApp</a><a href="../index.html#contact">Contact</a></nav>
+</div></footer>
+<script src="../js/site.js"></script>
+</body>
+</html>

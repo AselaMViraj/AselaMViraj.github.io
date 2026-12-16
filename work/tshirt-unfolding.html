@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vision for robotic T-shirt unfolding · Asela Madhushanka</title>
+<meta name="claude:search" content="Portfolio website for an edge AI and computer vision engineer, with detailed pages for camera, GPU and detection projects, services and a contact form. Near-black pages with a magenta accent, detection frames, pipeline diagrams, spec sheets and benchmark bars. Also known as an engineering portfolio, project showcase or freelancer landing page.">
+<meta name="description" content="Finds the neck and sleeves of a crumpled T-shirt, turns them into 3D grasp points with stereo depth, and checks the result after each move.">
+<meta property="og:title" content="Vision for robotic T-shirt unfolding · Asela Madhushanka">
+<meta property="og:description" content="Finds the neck and sleeves of a crumpled T-shirt, turns them into 3D grasp points with stereo depth, and checks the result after each move.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aselamviraj.github.io/work/tshirt-unfolding.html">
+<meta property="og:image" content="https://aselamviraj.github.io/img/tshirt.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='%23e0115f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="../index.html"><i></i>Asela Madhushanka</a>
+  <nav aria-label="Main"><a href="../index.html#work">Work</a><a href="../index.html#services">Services</a><a href="../index.html#about">About</a><a href="../index.html#faq">FAQ</a></nav>
+  <a class="btn hot" href="../index.html#contact">Start a project</a>
+</div></header>
+<style>
+.case-top{padding:clamp(36px,6vw,72px) 0 clamp(28px,4vw,48px);background:var(--band);border-bottom:1px solid var(--line)}
+.back{display:inline-block;color:var(--soft);text-decoration:none;margin-bottom:22px}.back:hover{color:#fff}
+.case-top h1{font-size:clamp(34px,4.6vw,56px);max-width:18em;margin:14px 0 18px}
+.case-top .lead{color:var(--soft);font-size:clamp(17px,1.6vw,20px);max-width:40em;margin-bottom:30px}
+.hero-media{margin-top:clamp(28px,4vw,44px)}
+.hero-media .slide{aspect-ratio:16/9}
+.hero-media img.cover{width:100%;border-radius:14px;border:1px solid var(--line);aspect-ratio:16/9;object-fit:cover;background:#000}
+.grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(28px,5vw,72px);align-items:start}
+.body h2{font-size:clamp(24px,2.6vw,32px);margin:clamp(36px,5vw,56px) 0 16px}.body h2:first-child{margin-top:0}
+.body p{color:#d3daea;max-width:42em}.body p b{color:#fff}.body a{color:var(--hot2)}
+.body code{background:var(--panel);padding:1px 6px;border-radius:5px;font-size:.92em}
+.side{position:sticky;top:96px;display:grid;gap:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
+.card h3{font-size:18px;margin-bottom:12px}
+.spec{margin:0;display:grid;gap:12px}.spec div{display:grid;gap:2px}.spec dt{font-size:13px;color:var(--soft)}.spec dd{margin:0;font-weight:600;font-size:15px}
+.role{margin:0;padding-left:18px;color:#d3daea;font-size:15px}.role li{margin-bottom:6px}
+.flow{list-style:none;padding:0;margin:8px 0 8px;display:flex;flex-wrap:wrap;gap:10px 0;align-items:stretch}
+.flow li{display:flex;align-items:center}
+.flow li:not(:last-child)::after{content:"→";color:var(--hot2);font-weight:800;padding:0 8px}
+.flow div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:14px;color:var(--soft);max-width:12em}
+.flow div b{display:block;color:#fff;font-size:15px}
+.flow li:nth-child(3) div,.flow li:last-child div{border-color:#5a2140}
+.bars{margin:18px 0 8px;display:grid;gap:10px}
+.bars figcaption{font-size:14px;color:var(--soft);margin-bottom:4px}
+.bar{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 6.5em;align-items:center;gap:12px;font-size:14px;color:var(--soft)}
+.bar i{display:block;height:14px;border-radius:7px;background:#121d3a}.bar em{display:block;height:100%;border-radius:7px;background:#4a5d94}
+.bar.hot em{background:var(--hot)}.bar.line em{background:#7a86a8}.bar b{color:#fff;text-align:right}
+@media(max-width:560px){.bar{grid-template-columns:minmax(0,1fr) 6em}.bar i{grid-column:1/-1;grid-row:2}}
+.compare{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:14px 0}
+.compare figure{margin:0}.compare img{width:100%;border-radius:10px;border:1px solid var(--line);aspect-ratio:4/3;object-fit:cover;background:#000}
+.compare figcaption{font-size:14px;color:var(--soft);margin-top:8px}
+@media(max-width:560px){.compare{grid-template-columns:minmax(0,1fr)}}
+.note{border-left:4px solid var(--hot);background:var(--panel);padding:14px 18px;border-radius:0 10px 10px 0;color:#d3daea;font-size:15px;margin:24px 0}
+.note b{color:#fff}
+.links{display:flex;flex-wrap:wrap;gap:10px}
+.next{border-top:1px solid var(--line);margin-top:clamp(48px,7vw,88px);padding-top:32px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px}
+.next a.nx{text-decoration:none}.next small{display:block;color:var(--soft)}.next strong{font:700 clamp(19px,2vw,24px) "Red Hat Display",sans-serif}
+.next a.nx:hover strong{color:var(--hot2)}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.side{position:static}}
+</style>
+<main>
+<section class="case-top"><div class="wrap">
+  <a class="back" href="../index.html#work">← All projects</a>
+  <div class="tags"><span>Robotics</span><span>Computer vision</span></div>
+  <h1>Vision for robotic T-shirt unfolding</h1>
+  <p class="lead">Finds the neck and sleeves of a crumpled T-shirt, turns them into 3D grasp points with stereo depth, and checks the result after each move.</p>
+  <div class="nums"><span><b>3D</b>grasp points from ZED stereo depth</span><span><b>Front / back</b>and orientation from feature matching</span></div>
+  <div class="hero-media"><div class="media" aria-label="Vision for robotic T-shirt unfolding"><div class="track"><figure class="slide"><video src="../media/tshirt/detection.mp4" poster="../media/tshirt/detection.jpg" controls muted playsinline preload="metadata"></video><span class="kind">Video</span><figcaption>Part detection on different shirts</figcaption></figure></div></div></div>
+</div></section>
+<section class="sec"><div class="wrap">
+  <div class="grid">
+    <div class="body"><h2>The problem</h2><p>A crumpled garment has no fixed shape, so a robot can't use a fixed grasp. It needs to find meaningful parts like the neck and sleeves in whatever pose the shirt landed, know where they are in 3D, and confirm each step worked.</p><h2>How it works</h2><ol class="flow"><li><div><b>ZED stereo</b>image + depth</div></li><li><div><b>YOLOv8</b>neck, sleeves</div></li><li><div><b>3D grasp points</b>from depth</div></li><li><div><b>LightGlue</b>orientation, front/back</div></li><li><div><b>Strategy + check</b>segmentation, templates</div></li></ol><p>YOLOv8 detects the shirt and its parts. The ZED camera's depth turns each detection into a 3D grasp point for the robot. LightGlue feature matching works out orientation and whether the front or back is facing up. The system picks an unfolding strategy and, after each move, checks the result with segmentation and template matching.</p><div class="compare"><figure><img src="../img/tshirt.jpg" alt="Clear case: neck at 0.86 on dark fabric" loading="lazy"><figcaption>Clear case: neck at 0.86 on dark fabric</figcaption></figure><figure><img src="../media/tshirt/white-sleeve.jpg" alt="Harder case: folded sleeve on white fabric at 0.64" loading="lazy"><figcaption>Harder case: folded sleeve on white fabric at 0.64</figcaption></figure></div><h2>Data, evaluation and numbers</h2><p>Detections stay confident on dark fabric with clear folds (neck at 0.86). Light fabric on a dark background with a folded-over sleeve is harder: the sleeve is found at 0.64.</p><h2>Where it struggles</h2><p>Confidence drops on light, low-texture fabric and when parts are folded under the shirt, which is when the verification step matters most.</p></div>
+    <aside class="side"><div class="card"><h3>Hardware and runtime</h3><dl class="spec"><div><dt>Camera</dt><dd>ZED stereo camera</dd></div><div><dt>Detection</dt><dd>YOLOv8: t-shirt, neck, sleeves</dd></div><div><dt>Matching</dt><dd>LightGlue feature matching</dd></div><div><dt>Verification</dt><dd>Segmentation and template matching</dd></div></dl></div><div class="card"><h3>My role</h3><ul class="role"><li>Dataset and detection model</li><li>3D grasp point extraction</li><li>Orientation and front/back logic</li><li>Result verification</li></ul></div><div class="card"><h3>Stack</h3><ul class="chips"><li>YOLOv8</li><li>ZED SDK</li><li>LightGlue</li><li>OpenCV</li><li>Python</li></ul></div></aside>
+  </div>
+  <div class="next">
+    <a class="nx" href="dental-3d.html"><small>Next project</small><strong>3D dental surface segmentation and tartar analysis →</strong></a>
+    <a class="btn hot" href="../index.html#contact">Discuss a similar project</a>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap">
+  <span>© 2026 Asela Madhushanka · Edge AI and computer vision engineering · Dubai, UAE</span>
+  <nav><a href="https://www.linkedin.com/in/asela-madusanka">LinkedIn</a><a href="https://github.com/AselaMViraj">GitHub</a><a href="https://wa.me/971541620095">WhatsApp</a><a href="../index.html#contact">Contact</a></nav>
+</div></footer>
+<script src="../js/site.js"></script>
+</body>
+</html>
