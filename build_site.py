@@ -13,7 +13,7 @@ FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="
          '<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">')
 LINKS = {
     "whatsapp": "https://wa.me/971541620095",
-    "linkedin": "https://www.linkedin.com/in/asela-madusanka",
+    "linkedin": "https://www.linkedin.com/in/asela-madhushanka",
     "github": "https://github.com/AselaMViraj",
     "upwork": "https://www.upwork.com/freelancers/~01abd0fc079d50eeee",
 }
@@ -568,7 +568,7 @@ textarea{{min-height:140px;resize:vertical}}
     <p style="margin-top:20px">Share your goal, your hardware and your timeline. I reply within one working day with questions or a first estimate.</p>
     <ul class="direct">
       <li><span>WhatsApp</span><a href="{LINKS['whatsapp']}">+971 54 162 0095</a></li>
-      <li><span>LinkedIn</span><a href="{LINKS['linkedin']}">linkedin.com/in/asela-madusanka</a></li>
+      <li><span>LinkedIn</span><a href="{LINKS['linkedin']}">linkedin.com/in/asela-madhushanka</a></li>
       <li><span>GitHub</span><a href="{LINKS['github']}">github.com/AselaMViraj</a></li>
       <li><span>Prefer Upwork?</span><a href="{LINKS['upwork']}">I'm on Upwork too</a></li>
     </ul>
